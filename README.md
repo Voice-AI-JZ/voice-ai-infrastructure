@@ -52,7 +52,7 @@ bootstrap ─► foundation ─► platform ─► data-<env> ─► (GitOps boo
 
 Teardown (reverse order): `scripts/teardown-workloads.sh` on each admin host (ALBs, volumes, Argo CD project), then per
 layer `"allow_destroy": true` in `TF_VARS` → apply → `terraform-deploy` with operation `destroy`: data layers,
-platform, foundation. Bootstrap stays. Step by step: setup guide section 12.
+platform, foundation. Bootstrap stays. Step by step: setup guide section 11.
 
 Every root refuses to run against another account (`allowed_account_ids`), locks its state with an S3 lock object
 (`use_lockfile = true`) and pins Terraform, provider and module versions (lock files hold linux_amd64, darwin_arm64
