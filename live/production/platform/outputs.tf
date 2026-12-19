@@ -4,6 +4,6 @@ output "external_secrets_controller_role_arn" {
 }
 
 output "platform_secret_names" {
-  description = "Secrets to populate (scripts/populate-secrets.sh platform)."
+  description = "Platform secrets; scripts/populate_secrets.py fills them."
   value       = module.platform.platform_secret_names
 }

@@ -65,6 +65,11 @@ jobs:
           checkov --directory charts/platform-baseline --framework helm --compact --quiet
       - name: shellcheck
         run: shellcheck scripts/*.sh
+      - name: populate_secrets.py tests (stubbed AWS API, no credentials)
+        run: |
+          python -m venv "$RUNNER_TEMP/scripts-venv"
+          "$RUNNER_TEMP/scripts-venv/bin/pip" install --disable-pip-version-check --quiet boto3==1.43.123
+          "$RUNNER_TEMP/scripts-venv/bin/python" -m unittest discover -s scripts/tests -v
       - name: helm lint platform-baseline
         run: helm lint charts/platform-baseline
 

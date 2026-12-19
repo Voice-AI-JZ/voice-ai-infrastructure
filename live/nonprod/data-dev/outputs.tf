@@ -19,7 +19,7 @@ output "certificate_validation_records" {
 }
 
 output "secret_names" {
-  description = "Secrets to populate with scripts/populate-secrets.sh (dev)."
+  description = "Secrets Manager secrets of dev; scripts/populate_secrets.py fills the externally issued ones."
   value       = module.environment.secret_names
 }
 

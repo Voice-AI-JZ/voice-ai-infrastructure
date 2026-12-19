@@ -157,7 +157,7 @@ locals {
 }
 
 resource "aws_secretsmanager_secret" "platform" {
-  #checkov:skip=CKV2_AWS_57:GitHub App keys and Grafana tokens are issued and rotated by those services (populate-secrets.sh)
+  #checkov:skip=CKV2_AWS_57:GitHub App keys and Grafana tokens are issued and rotated by those services (scripts/populate_secrets.py)
   for_each                = local.platform_secrets
   name                    = "voiceai/platform/${each.key}"
   description             = each.value

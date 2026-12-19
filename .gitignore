@@ -18,8 +18,14 @@ terraform.rc
 !*.tfvars.example
 backend.hcl
 !backend.hcl.example
-# Local secret input for scripts/populate-secrets.sh
+# Filled copies of scripts/secrets.example.toml and key files: keep them in ~/secure, never in a clone.
+*secrets*.toml
+!scripts/secrets.example.toml
 secrets.*.env
+*.pem
 
 # Provider locks belong to the root modules (live/*/*); reusable modules do not commit one.
 modules/**/.terraform.lock.hcl
+
+# Python bytecode (scripts/tests)
+__pycache__/

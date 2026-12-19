@@ -236,7 +236,7 @@ module "documents" {
 
 # ---------- secrets ----------
 locals {
-  # Secrets whose values come from outside (provider dashboards): containers only, filled by scripts/populate-secrets.sh.
+  # Secrets whose values come from outside (provider dashboards): containers only, filled by scripts/populate_secrets.py.
   external_secrets = {
     livekit       = "LiveKit project API key and secret: {LIVEKIT_API_KEY, LIVEKIT_API_SECRET}"
     providers     = "AI provider keys: {OPENAI_API_KEY, DEEPGRAM_API_KEY, ELEVEN_API_KEY}"

@@ -32,7 +32,7 @@ bootstrap ─► foundation ─► platform ─► data-<env> ─► (GitOps boo
 | `live/nonprod/{bootstrap,foundation,platform,data-dev,data-qa,data-staging}` | Non-production account: one shared EKS cluster, one data layer per environment |
 | `live/production/{bootstrap,foundation,platform,data-production}` | Production account |
 | `charts/platform-baseline/` | Terraform-owned cluster baseline (namespaces, quotas, default-deny policies, ClusterSecretStores, StorageClass) |
-| `scripts/` | `bootstrap-account.sh`, `check-account.sh`, `populate-secrets.sh`, `db-bootstrap.sh`/`.sql`, `runner-setup.sh`, `teardown-workloads.sh` |
+| `scripts/` | `bootstrap-account.sh`, `check-account.sh`, `populate_secrets.py` (+ the reference file `secrets.example.toml`, tests in `scripts/tests/`), `db-bootstrap.sh`/`.sql`, `runner-setup.sh`, `teardown-workloads.sh` |
 | `.github/workflows/` | `terraform-checks.yaml` (PRs), `terraform-deploy.yaml` (plan → approved apply, or destroy, of one layer) |
 
 ## Execution order (first time, per account)
@@ -43,9 +43,11 @@ bootstrap ─► foundation ─► platform ─► data-<env> ─► (GitOps boo
 3. Register the self-hosted runner on the runner instance (`scripts/runner-setup.sh <account> …`, via SSM; label
    `voiceai-vpc-<account>`).
 4. `platform` (self-hosted runner: needs the private EKS endpoint).
-5. `scripts/populate-secrets.sh … platform argocd-repository|argocd-notifications|grafana-cloud`.
-6. `data-<env>` for each environment, then `scripts/db-bootstrap.sh` on the admin host and
-   `scripts/populate-secrets.sh … <env> livekit|providers|grafana-cloud`.
+5. Secret values: copy `scripts/secrets.example.toml` to your workstation (outside any clone, mode 600), fill it and
+   run `python3 scripts/populate_secrets.py <file> --account <nonprod|production> --profile <admin profile>`. It
+   writes the platform secrets now and skips the environment secrets until their layers exist.
+6. `data-<env>` for each environment, then `scripts/db-bootstrap.sh` on the admin host and the same
+   `populate_secrets.py` command again (it writes only what changed).
 7. Production only: re-apply the non-prod `foundation` with `production_promotion_role_arns` (cross-account pull).
 
 Teardown (reverse order): `scripts/teardown-workloads.sh` on each admin host (ALBs, volumes, Argo CD project), then per
