@@ -1,6 +1,6 @@
 # ElastiCache (Valkey, Redis-OSS compatible) replication group for application coordination state or the Celery broker.
 # Cluster mode is disabled: the application uses pattern subscriptions, SCAN and multi-key Lua/MULTI, which Redis
-# Cluster would break (voice-ai-app/docs/plan/aws-migration.md §1.3). Keys must never be evicted (locks, routing records, queued
+# Cluster would break (voice-ai-application/docs/plan/aws-migration.md §1.3). Keys must never be evicted (locks, routing records, queued
 # tasks), hence maxmemory-policy noeviction: a full instance refuses writes (alarmed) instead of silently losing state.
 #
 # Written with the provider resources rather than terraform-aws-modules/elasticache because that module (1.11.2) has

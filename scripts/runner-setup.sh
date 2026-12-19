@@ -9,7 +9,7 @@
 # the unprivileged user "runner" with exactly one label, "voiceai-vpc-<account>" (no default labels such as
 # "self-hosted"), so only jobs that ask for this account's runner by name land on it: terraform-deploy's platform
 # layer of this account. It is registered to ONE repository, the infrastructure repository. Workflows on pull
-# requests must never use this label (see voice-ai-app/docs/aws/github.md).
+# requests must never use this label (see voice-ai-application/docs/aws/github.md).
 #
 # Unregister before the runner instance is destroyed (teardown), with a removal token from the same settings page:
 #   cd /home/runner/actions-runner && ./svc.sh stop && ./svc.sh uninstall && sudo -u runner ./config.sh remove

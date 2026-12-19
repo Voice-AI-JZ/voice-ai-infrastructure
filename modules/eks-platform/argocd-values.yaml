@@ -6,7 +6,7 @@ global:
     format: json
 
 dex:
-  enabled: false # no SSO configured yet; see voice-ai-app/docs/aws/argocd.md for adding it
+  enabled: false # no SSO configured yet; see voice-ai-application/docs/aws/argocd.md for adding it
 
 configs:
   params:

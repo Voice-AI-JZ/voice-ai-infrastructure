@@ -45,5 +45,5 @@ mv backend.tf.remote backend.tf
 terraform init -input=false -migrate-state -force-copy -backend-config=../backend.hcl
 terraform plan -detailed-exitcode -input=false >/dev/null && echo "Remote state verified: no changes."
 rm -f terraform.tfstate terraform.tfstate.backup
-echo "Done. Outputs (put the role ARNs into the GitHub environments, see voice-ai-app/docs/aws/github.md):"
+echo "Done. Outputs (put the role ARNs into the GitHub environments, see voice-ai-application/docs/aws/github.md):"
 terraform output

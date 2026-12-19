@@ -54,7 +54,7 @@ prometheus.scrape "cadvisor" {
   forward_to = [prometheus.relabel.keep.receiver]
 }
 
-// Bounded series: only what voice-ai-app/docs/aws/observability.md lists as collected.
+// Bounded series: only what voice-ai-application/docs/aws/observability.md lists as collected.
 prometheus.relabel "keep" {
   forward_to = [otelcol.receiver.prometheus.cluster.receiver]
   rule {

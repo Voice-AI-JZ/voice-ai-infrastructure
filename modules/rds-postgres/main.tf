@@ -105,7 +105,7 @@ locals {
     }
     connections = {
       metric = "DatabaseConnections", stat = "Maximum", op = "GreaterThanThreshold", threshold = var.connections_alarm_threshold,
-      text   = "connections above the budgeted limit (see the connection budget in voice-ai-app/docs/aws/operations.md)"
+      text   = "connections above the budgeted limit (see the connection budget in voice-ai-application/docs/aws/operations.md)"
     }
   }
 }

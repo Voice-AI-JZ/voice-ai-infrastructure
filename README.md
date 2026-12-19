@@ -7,15 +7,15 @@ layer; plans are reviewed and applied through GitHub Actions with OIDC (no AWS a
 
 | Repository | Role |
 |---|---|
-| [voice-ai-app](https://github.com/Voice-AI-JZ/voice-ai-app) | application, Helm chart, CI and release, **operator documentation** |
+| [voice-ai-application](https://github.com/Voice-AI-JZ/voice-ai-application) | application, Helm chart, CI and release, **operator documentation** |
 | **voice-ai-infrastructure** (this one) | AWS infrastructure of both accounts |
 | [voice-ai-gitops-nonprod](https://github.com/Voice-AI-JZ/voice-ai-gitops-nonprod) | desired state of dev, qa and staging (Argo CD, non-prod cluster) |
 | [voice-ai-gitops-prod](https://github.com/Voice-AI-JZ/voice-ai-gitops-prod) | desired state of production (Argo CD, production cluster) |
 
-Start with the [setup guide](https://github.com/Voice-AI-JZ/voice-ai-app/blob/main/docs/aws/setup-guide.md) (empty
+Start with the [setup guide](https://github.com/Voice-AI-JZ/voice-ai-application/blob/main/docs/aws/setup-guide.md) (empty
 accounts to production, teardown) and the
-[Terraform reference](https://github.com/Voice-AI-JZ/voice-ai-app/blob/main/docs/aws/terraform.md). Locally the four
-repositories sit side by side in one folder; paths such as `voice-ai-app/docs/aws/github.md` in comments refer to that
+[Terraform reference](https://github.com/Voice-AI-JZ/voice-ai-application/blob/main/docs/aws/terraform.md). Locally the four
+repositories sit side by side in one folder; paths such as `voice-ai-application/docs/aws/github.md` in comments refer to that
 layout.
 
 ```
@@ -38,7 +38,7 @@ bootstrap ─► foundation ─► platform ─► data-<env> ─► (GitOps boo
 ## Execution order (first time, per account)
 1. `scripts/bootstrap-account.sh <nonprod|production> <account-id>` (administrator credentials; local state, then
    migrated into the bucket it creates). Put the outputs into the GitHub environments
-   ([github.md](https://github.com/Voice-AI-JZ/voice-ai-app/blob/main/docs/aws/github.md)).
+   ([github.md](https://github.com/Voice-AI-JZ/voice-ai-application/blob/main/docs/aws/github.md)).
 2. `foundation` (GitHub-hosted runner, `terraform-deploy` workflow or locally with the apply role).
 3. Register the self-hosted runner on the runner instance (`scripts/runner-setup.sh <account> …`, via SSM; label
    `voiceai-vpc-<account>`).

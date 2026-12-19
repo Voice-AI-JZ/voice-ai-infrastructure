@@ -54,7 +54,7 @@ variable "smoke_account_email" {
 }
 
 variable "secret_versions" {
-  description = "Increase a counter to rotate that generated secret (voice-ai-app/docs/aws/runbooks.md, secret rotation)."
+  description = "Increase a counter to rotate that generated secret (voice-ai-application/docs/aws/runbooks.md, secret rotation)."
   type = object({
     app               = number
     database_app      = number

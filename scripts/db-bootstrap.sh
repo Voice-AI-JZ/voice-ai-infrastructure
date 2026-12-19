@@ -28,7 +28,7 @@ master="$(secret "$master_arn")"
 app="$(secret "voiceai/$env/database-app")"
 migrator="$(secret "voiceai/$env/database-migrator")"
 
-# The RDS CA bundle, checked against the checksum pinned in voice-ai-app/backend/Dockerfile.
+# The RDS CA bundle, checked against the checksum pinned in voice-ai-application/backend/Dockerfile.
 ca="$(mktemp)"
 trap 'rm -f "$ca"' EXIT
 curl -fsSL https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -o "$ca"
