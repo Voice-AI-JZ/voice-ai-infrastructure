@@ -42,7 +42,10 @@ jobs:
           set -euo pipefail
           for dir in modules/*/ live/*/*/; do
             echo "::group::$dir"
-            terraform -chdir="$dir" init -backend=false -lockfile=readonly >/dev/null
+            # Roots must match their committed lock file; reusable modules have none (the root's lock decides).
+            lock=(-lockfile=readonly)
+            [[ "$dir" == modules/* ]] && lock=()
+            terraform -chdir="$dir" init -backend=false "${lock[@]}" >/dev/null
             terraform -chdir="$dir" validate
             echo "::endgroup::"
           done
