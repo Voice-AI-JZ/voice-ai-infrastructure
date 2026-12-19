@@ -134,7 +134,7 @@ class Case(unittest.TestCase):
 
 
 class ReferenceAndSchema(unittest.TestCase):
-    """AC-11, AC-12: the committed reference file, the script's schema and Terraform agree; no values committed."""
+    """The committed reference file, the script's schema and Terraform agree; no values are committed."""
 
     def test_reference_lists_every_secret_and_key_with_empty_values(self) -> None:
         reference = tomllib.loads((SCRIPTS / "secrets.example.toml").read_text(encoding="utf-8"))
@@ -192,7 +192,7 @@ class ReferenceAndSchema(unittest.TestCase):
 
 
 class ReadingTheFile(Case):
-    """AC-1, AC-2, AC-3, AC-9, AC-10."""
+    """Parsing and validating the values file (before any AWS call)."""
 
     def test_reads_account_settings_and_only_non_empty_values(self) -> None:
         path = self.file(
@@ -301,7 +301,7 @@ class ReadingTheFile(Case):
 
 
 class Writing(Case):
-    """AC-2, AC-4, AC-5, AC-6, AC-7, AC-8."""
+    """Account check, merge, skip, idempotence, confirmation; never a value in the output."""
 
     PROVIDERS = "voiceai/dev/providers"
     LIVEKIT = "voiceai/dev/livekit"
