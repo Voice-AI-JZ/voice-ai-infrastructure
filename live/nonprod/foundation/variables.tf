@@ -44,7 +44,7 @@ variable "application_repository" {
 variable "gitops_repository" {
   description = "Non-production GitOps repository (its verification workflows read the cluster)."
   type        = string
-  default     = "voiceai-gitops-nonprod"
+  default     = "voice-ai-gitops-nonprod"
 }
 
 variable "vpc_cidr" {

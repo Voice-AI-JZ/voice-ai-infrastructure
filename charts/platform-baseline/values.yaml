@@ -25,7 +25,7 @@ platform:
   secretsRoleArn: arn:aws:iam::000000000000:role/voiceai-nonprod-platform-secrets
   argocdNamespace: argocd
   monitoringNamespace: monitoring
-  gitopsRepositoryUrl: https://github.com/example-owner/voiceai-gitops-nonprod.git
+  gitopsRepositoryUrl: https://github.com/example-owner/voice-ai-gitops-nonprod.git
   secrets:
     argocdRepository: voiceai/platform/argocd-repository
     argocdNotifications: voiceai/platform/argocd-notifications

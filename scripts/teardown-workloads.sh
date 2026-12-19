@@ -84,4 +84,4 @@ if [[ -z "$(kubectl -n argocd get applications -o name 2> /dev/null)" ]] &&
   kubectl -n argocd delete appproject "$cluster" --wait=true --timeout=5m
 fi
 
-echo "Workloads removed. Next: destroy the data layers, then platform, then foundation (docs/aws/setup-guide.md)."
+echo "Workloads removed. Next: destroy the data layers, then platform, then foundation (voice-ai-app/docs/aws/setup-guide.md)."

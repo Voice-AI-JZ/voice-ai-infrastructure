@@ -65,4 +65,4 @@ secret_id="voiceai/$scope/$name"
 version="$(aws secretsmanager put-secret-value --secret-id "$secret_id" --secret-string file:///dev/stdin \
   --query VersionId --output text <<< "$json")"
 echo "Stored ${#keys[@]} keys in $secret_id (version $version). External Secrets picks them up within its refresh"
-echo "interval; restart the affected pods to use them now (docs/aws/runbooks.md, secret rotation)."
+echo "interval; restart the affected pods to use them now (voice-ai-app/docs/aws/runbooks.md, secret rotation)."

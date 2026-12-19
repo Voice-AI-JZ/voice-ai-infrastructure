@@ -1,5 +1,5 @@
 # Bootstrap of the production account: state bucket, GitHub OIDC provider, Terraform plan/apply roles.
-# First run uses local state (the bucket does not exist yet): infrastructure/scripts/bootstrap-account.sh production
+# First run uses local state (the bucket does not exist yet): scripts/bootstrap-account.sh production
 module "bootstrap" {
   source = "../../../modules/bootstrap"
 

@@ -1,9 +1,22 @@
-# voiceai infrastructure (Terraform)
+# Voice AI — infrastructure (Terraform)
 
-Independently publishable repository (`voiceai-infrastructure`) for the AWS infrastructure of the voiceai application:
-two AWS accounts (non-prod, production), Terraform ≥ 1.11 with S3-native state locking, reusable modules, one state per
-layer. Operator documentation: [docs/aws/](../docs/aws/README.md) in the application repository (copy it along when
-you publish this directory as its own repository).
+Terraform for the AWS side of the Voice AI receptionist: two AWS accounts (non-prod with dev, qa and staging;
+production), each with its own VPC, private EKS cluster, ECR, CI roles and per-environment data layer (RDS PostgreSQL,
+ElastiCache, S3, Secrets Manager). Terraform ≥ 1.11 with S3-native state locking, reusable modules, one state per
+layer; plans are reviewed and applied through GitHub Actions with OIDC (no AWS access keys).
+
+| Repository | Role |
+|---|---|
+| [voice-ai-app](https://github.com/jiteshzope/voice-ai-app) | application, Helm chart, CI and release, **operator documentation** |
+| **voice-ai-infrastructure** (this one) | AWS infrastructure of both accounts |
+| [voice-ai-gitops-nonprod](https://github.com/jiteshzope/voice-ai-gitops-nonprod) | desired state of dev, qa and staging (Argo CD, non-prod cluster) |
+| [voice-ai-gitops-prod](https://github.com/jiteshzope/voice-ai-gitops-prod) | desired state of production (Argo CD, production cluster) |
+
+Start with the [setup guide](https://github.com/jiteshzope/voice-ai-app/blob/main/docs/aws/setup-guide.md) (empty
+accounts to production, teardown) and the
+[Terraform reference](https://github.com/jiteshzope/voice-ai-app/blob/main/docs/aws/terraform.md). Locally the four
+repositories sit side by side in one folder; paths such as `voice-ai-app/docs/aws/github.md` in comments refer to that
+layout.
 
 ```
 bootstrap ─► foundation ─► platform ─► data-<env> ─► (GitOps bootstrap, Argo CD syncs the application)
@@ -24,7 +37,8 @@ bootstrap ─► foundation ─► platform ─► data-<env> ─► (GitOps boo
 
 ## Execution order (first time, per account)
 1. `scripts/bootstrap-account.sh <nonprod|production> <account-id>` (administrator credentials; local state, then
-   migrated into the bucket it creates). Put the outputs into the GitHub environments (`docs/aws/github.md`).
+   migrated into the bucket it creates). Put the outputs into the GitHub environments
+   ([github.md](https://github.com/jiteshzope/voice-ai-app/blob/main/docs/aws/github.md)).
 2. `foundation` (GitHub-hosted runner, `terraform-deploy` workflow or locally with the apply role).
 3. Register the self-hosted runner on the runner instance (`scripts/runner-setup.sh <account> …`, via SSM; label
    `voiceai-vpc-<account>`).
@@ -36,7 +50,7 @@ bootstrap ─► foundation ─► platform ─► data-<env> ─► (GitOps boo
 
 Teardown (reverse order): `scripts/teardown-workloads.sh` on each admin host (ALBs, volumes, Argo CD project), then per
 layer `"allow_destroy": true` in `TF_VARS` → apply → `terraform-deploy` with operation `destroy`: data layers,
-platform, foundation. Bootstrap stays. Step by step: `docs-aws/setup-guide.md` section 12.
+platform, foundation. Bootstrap stays. Step by step: setup guide section 12.
 
 Every root refuses to run against another account (`allowed_account_ids`), locks its state with an S3 lock object
 (`use_lockfile = true`) and pins Terraform, provider and module versions (lock files hold linux_amd64, darwin_arm64

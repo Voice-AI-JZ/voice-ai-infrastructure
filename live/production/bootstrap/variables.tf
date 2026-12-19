@@ -34,7 +34,7 @@ variable "github_owner" {
 variable "infrastructure_repository" {
   description = "Name of the infrastructure repository."
   type        = string
-  default     = "voiceai-infrastructure"
+  default     = "voice-ai-infrastructure"
 }
 
 variable "allow_pull_request_plans" {

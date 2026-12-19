@@ -34,7 +34,7 @@ variable "github_owner" {
 variable "gitops_repository" {
   description = "Production GitOps repository (promotion and verification workflows)."
   type        = string
-  default     = "voiceai-gitops-production"
+  default     = "voice-ai-gitops-prod"
 }
 
 variable "vpc_cidr" {

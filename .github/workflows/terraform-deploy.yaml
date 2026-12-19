@@ -3,7 +3,7 @@
 # operation, checksum verified, at most PLAN_MAX_AGE_MINUTES old. The plan file is encrypted (it can contain resource
 # attributes) and kept for one day. Runs on the same state are serialised (concurrency group + S3 lock file).
 #
-# operation=destroy (teardown, docs/aws/setup-guide.md) plans `terraform plan -destroy` and applies it through the same
+# operation=destroy (teardown, voice-ai-app/docs/aws/setup-guide.md) plans `terraform plan -destroy` and applies it through the same
 # reviewed path. It is refused unless the confirmation input repeats "destroy <account>/<layer>" and TF_VARS sets
 # "allow_destroy": true for the layer (data layers: also "create_dns_record": false). Those values must have been
 # APPLIED before (protections off, buckets emptied on destroy, no secret recovery window, DNS record gone): a destroy
@@ -14,7 +14,7 @@
 # GitHub environments (Settings → Environments), each with variables AWS_ACCOUNT_ID, AWS_REGION, TF_ROLE_ARN,
 # TF_STATE_BUCKET, TF_VARS (JSON: layer => input variables) and the secret TF_PLAN_ENCRYPTION_KEY:
 #   nonprod-plan, nonprod-apply, production-plan, production-apply
-# The *-apply environments must allow only the main branch and require reviewers (docs/aws/github.md: where the
+# The *-apply environments must allow only the main branch and require reviewers (voice-ai-app/docs/aws/github.md: where the
 # GitHub plan cannot enforce reviewers, the documented alternative applies).
 name: terraform-deploy
 

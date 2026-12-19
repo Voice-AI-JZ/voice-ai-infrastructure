@@ -2,4 +2,4 @@
 aws_region                = "eu-central-1"
 aws_account_id            = "<production account id>"
 github_owner              = "<github owner>"
-infrastructure_repository = "voiceai-infrastructure"
+infrastructure_repository = "voice-ai-infrastructure"

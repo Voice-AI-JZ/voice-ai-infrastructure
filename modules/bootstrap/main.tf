@@ -1,5 +1,5 @@
 # Per-account bootstrap, applied once by an administrator (local state first, then migrated into the bucket it
-# creates; see infrastructure/README.md "Bootstrap"):
+# creates; see README.md "Bootstrap"):
 #   - S3 bucket for every Terraform state of this account: versioned, KMS-encrypted, public access blocked, TLS only,
 #     native S3 locking (use_lockfile) — no DynamoDB table
 #   - the GitHub Actions OIDC identity provider

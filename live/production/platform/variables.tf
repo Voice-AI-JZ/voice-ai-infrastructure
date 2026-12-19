@@ -32,7 +32,7 @@ variable "state_bucket" {
 }
 
 variable "gitops_repository_url" {
-  description = "HTTPS URL of the production GitOps repository, e.g. https://github.com/<owner>/voiceai-gitops-production.git"
+  description = "HTTPS URL of the production GitOps repository, e.g. https://github.com/<owner>/voice-ai-gitops-prod.git"
   type        = string
 }
 

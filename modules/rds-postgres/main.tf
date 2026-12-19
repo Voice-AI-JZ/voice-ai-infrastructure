@@ -1,6 +1,6 @@
 # RDS PostgreSQL for one environment (terraform-aws-modules/rds). Private only, encrypted, TLS enforced
 # (rds.force_ssl), automated backups with point-in-time recovery, master password managed by RDS in Secrets Manager
-# (never in Terraform state). The application never uses the master user: infrastructure/scripts/db-bootstrap.sh
+# (never in Terraform state). The application never uses the master user: scripts/db-bootstrap.sh
 # creates the voiceai_migrator (DDL) and voiceai_app (DML) roles and the extensions.
 
 resource "aws_security_group" "this" {
@@ -105,7 +105,7 @@ locals {
     }
     connections = {
       metric = "DatabaseConnections", stat = "Maximum", op = "GreaterThanThreshold", threshold = var.connections_alarm_threshold,
-      text   = "connections above the budgeted limit (see the connection budget in docs/aws/operations.md)"
+      text   = "connections above the budgeted limit (see the connection budget in voice-ai-app/docs/aws/operations.md)"
     }
   }
 }

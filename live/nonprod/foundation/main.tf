@@ -23,7 +23,7 @@ module "network" {
   public_subnets          = var.public_subnets
   private_subnets         = var.private_subnets
   database_subnets        = var.database_subnets
-  single_nat_gateway      = true # cost profile: one NAT gateway (AZ-failure trade-off documented in docs/aws/cost.md)
+  single_nat_gateway      = true # cost profile: one NAT gateway (AZ-failure trade-off documented in voice-ai-app/docs/aws/cost.md)
   interface_endpoints     = var.interface_endpoints
   flow_log_retention_days = 14
   tags                    = local.tags

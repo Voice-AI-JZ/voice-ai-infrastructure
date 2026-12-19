@@ -2,14 +2,14 @@
 # Register the GitHub Actions self-hosted runner. Run ON the runner instance inside an SSM session
 # (aws ssm start-session --target <ci_runner_instance_id>), as root:
 #
-#   sudo bash runner-setup.sh <nonprod|production> <owner>/voiceai-infrastructure <runner-version> \
+#   sudo bash runner-setup.sh <nonprod|production> <owner>/voice-ai-infrastructure <runner-version> \
 #     <sha256 of actions-runner-linux-x64-<version>.tar.gz>
 #
 # The registration token is read from the terminal (never from arguments, files or user data). The runner runs as
 # the unprivileged user "runner" with exactly one label, "voiceai-vpc-<account>" (no default labels such as
 # "self-hosted"), so only jobs that ask for this account's runner by name land on it: terraform-deploy's platform
 # layer of this account. It is registered to ONE repository, the infrastructure repository. Workflows on pull
-# requests must never use this label (see docs/aws/github.md).
+# requests must never use this label (see voice-ai-app/docs/aws/github.md).
 #
 # Unregister before the runner instance is destroyed (teardown), with a removal token from the same settings page:
 #   cd /home/runner/actions-runner && ./svc.sh stop && ./svc.sh uninstall && sudo -u runner ./config.sh remove
