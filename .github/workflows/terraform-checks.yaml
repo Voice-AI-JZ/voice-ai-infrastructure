@@ -83,6 +83,7 @@ jobs:
           curl -fsSL -o alloy.zip "https://github.com/grafana/alloy/releases/download/v${ALLOY_VERSION}/alloy-linux-amd64.zip"
           echo "${ALLOY_SHA256}  alloy.zip" | sha256sum --check
           unzip -q alloy.zip alloy-linux-amd64
+          chmod +x alloy-linux-amd64
           ./alloy-linux-amd64 validate "$GITHUB_WORKSPACE/modules/eks-platform/cluster-metrics.alloy"
       - name: helm lint platform-baseline
         run: helm lint charts/platform-baseline
