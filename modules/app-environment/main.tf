@@ -132,7 +132,7 @@ module "redis" {
   description                = "${local.name}: presence, call routing, locks, rate limits, pub/sub${var.separate_broker ? "" : " and the Celery broker"}"
   node_type                  = var.redis_node_type
   replicas                   = var.redis_replicas
-  auth_token                 = ephemeral.random_password.redis.result
+  auth_token                 = local.redis_auth_token
   auth_token_version         = var.secret_versions.redis
   vpc_id                     = var.vpc_id
   subnet_ids                 = var.database_subnet_ids
@@ -152,7 +152,7 @@ module "broker" {
   description                = "${local.name}: Celery broker (ingestion queue)"
   node_type                  = var.broker_node_type
   replicas                   = var.redis_replicas
-  auth_token                 = ephemeral.random_password.redis.result
+  auth_token                 = local.redis_auth_token
   auth_token_version         = var.secret_versions.redis
   vpc_id                     = var.vpc_id
   subnet_ids                 = var.database_subnet_ids
@@ -286,6 +286,18 @@ resource "aws_secretsmanager_secret_version" "redis" {
   secret_id                = aws_secretsmanager_secret.this["redis"].id
   secret_string_wo         = jsonencode({ auth_token = ephemeral.random_password.redis.result })
   secret_string_wo_version = var.secret_versions.redis
+}
+
+# The replication groups take the token from the stored secret, not from random_password: that one generates a new value
+# in every run, so a group created in a later run than the secret (a retry after a failed apply) would get a token that
+# nobody knows.
+ephemeral "aws_secretsmanager_secret_version" "redis" {
+  secret_id  = aws_secretsmanager_secret_version.redis.secret_id
+  version_id = aws_secretsmanager_secret_version.redis.version_id
+}
+
+locals {
+  redis_auth_token = jsondecode(ephemeral.aws_secretsmanager_secret_version.redis.secret_string).auth_token
 }
 
 resource "aws_secretsmanager_secret_version" "smoke" {
