@@ -27,12 +27,12 @@ variable "extra_tags" {
 }
 
 variable "github_owner" {
-  description = "GitHub organisation/user owning the repositories."
+  description = "GitHub organisation/user owning the repositories, as it appears in the OIDC token subject: <name>@<id> when GitHub uses immutable subjects (gh api repos/<owner>/<repo>/actions/oidc/customization/sub shows sub_claim_prefix), otherwise the plain name."
   type        = string
 }
 
 variable "application_repository" {
-  description = "Name (without owner) of the application repository whose release workflow builds the images. It is part of the exact OIDC subject of the image-build role, so it has no default: a wrong name only shows up as AccessDenied in the release workflow."
+  description = "Name of the application repository (whose release workflow pushes images), in the same form as github_owner."
   type        = string
 
   validation {
@@ -42,7 +42,7 @@ variable "application_repository" {
 }
 
 variable "gitops_repository" {
-  description = "Non-production GitOps repository (its verification workflows read the cluster)."
+  description = "Name of this account's GitOps repository, in the same form as github_owner."
   type        = string
   default     = "voice-ai-gitops-nonprod"
 }
