@@ -12,7 +12,8 @@
 #
 # First the root Application is deleted (without its Applications): it would recreate every Application deleted here.
 # Per environment: Argo CD deletes everything the Application deployed (cascade), the script waits until the Ingress
-# is gone (the controller deleted the ALB), deletes the remaining PVCs and waits for their volumes. When no
+# is gone (the controller deleted the ALB), deletes the remaining PVCs and waits for their volumes (the storage class
+# retains volumes, so they are switched to the reclaim policy Delete first). When no
 # Application is left, it deletes the AppProjects. Databases, Redis, buckets and secrets are NOT touched (data layers).
 # After a partial teardown the other environments keep running and syncing; bootstrap/apply.sh of the GitOps repository
 # brings the root back, and with it every Application that is still in bootstrap/applications.
@@ -79,6 +80,10 @@ for env in "$@"; do
   echo "${env}: waiting for the Ingress, i.e. for the controller to delete the ALB"
   wait_until_empty "the Ingress of ${env}" 900 ingresses "$env"
   echo "${env}: deleting the remaining volume claims (Alloy queue)"
+  # reclaimPolicy Retain (platform-baseline storage class) would leave the PV "Released" and the EBS volume in the account.
+  for volume in $(volumes_of "$env"); do
+    kubectl patch pv "$volume" --type merge -p '{"spec":{"persistentVolumeReclaimPolicy":"Delete"}}'
+  done
   kubectl -n "$env" delete pvc --all --wait=false
   wait_until_empty "the volume claims of ${env}" 600 pvcs "$env"
   wait_until_empty "the EBS volumes of ${env}" 600 volumes_of "$env"
