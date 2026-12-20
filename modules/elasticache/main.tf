@@ -120,7 +120,7 @@ locals {
 }
 
 resource "aws_cloudwatch_metric_alarm" "this" {
-  for_each            = var.alarm_topic_arn == null ? {} : local.alarms
+  for_each            = local.alarms
   alarm_name          = "${var.name}-${each.key}"
   alarm_description   = "ElastiCache ${var.name}: ${each.value.text}"
   namespace           = "AWS/ElastiCache"

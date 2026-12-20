@@ -111,7 +111,7 @@ locals {
 }
 
 resource "aws_cloudwatch_metric_alarm" "this" {
-  for_each            = var.alarm_topic_arn == null ? {} : local.alarms
+  for_each            = local.alarms
   alarm_name          = "${var.identifier}-rds-${each.key}"
   alarm_description   = "RDS ${var.identifier}: ${each.value.text}"
   namespace           = "AWS/RDS"
