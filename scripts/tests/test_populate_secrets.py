@@ -31,7 +31,7 @@ import populate_secrets as ps  # noqa: E402
 
 NONPROD_ID = "111111111111"
 PROD_ID = "222222222222"
-REGION = "eu-central-1"
+REGION = "ap-southeast-2"
 VERSION = "00000000-0000-4000-8000-000000000001"
 # A fake key, assembled from pieces so that secret scanners do not take this file for one holding a real key.
 KEY_KIND = "RSA " + "PRIVATE KEY-----"

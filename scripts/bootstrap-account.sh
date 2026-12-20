@@ -11,7 +11,7 @@ set -euo pipefail
 
 group="${1:?usage: bootstrap-account.sh nonprod|production <account-id>}"
 account="${2:?usage: bootstrap-account.sh nonprod|production <account-id> [region]}"
-region="${3:-eu-central-1}"
+region="${3:-ap-southeast-2}"
 case "$group" in nonprod|production) ;; *) echo "group must be nonprod or production" >&2; exit 2 ;; esac
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

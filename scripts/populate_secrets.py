@@ -232,7 +232,7 @@ def load_values(path: Path, account: str) -> Values:
         errors.append(f'[{account}] account_id must be the 12-digit AWS account id in quotes, e.g. "111111111111"')
     region = table.get("region", "")
     if not isinstance(region, str):
-        errors.append(f'[{account}] region must be a quoted string such as "eu-central-1" (or "" for the profile\'s)')
+        errors.append(f'[{account}] region must be a quoted string such as "ap-southeast-2" (or "" for the profile\'s)')
         region = ""
 
     expected = secrets_for(account)

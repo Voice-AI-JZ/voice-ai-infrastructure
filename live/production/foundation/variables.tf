@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region of the account's resources."
   type        = string
-  default     = "eu-central-1"
+  default     = "ap-southeast-2"
 }
 
 variable "aws_account_id" {
@@ -27,12 +27,12 @@ variable "extra_tags" {
 }
 
 variable "github_owner" {
-  description = "GitHub organisation/user owning the repositories."
+  description = "GitHub organisation/user owning the repositories, as it appears in the OIDC token subject: <name>@<id> when GitHub uses immutable subjects (gh api repos/<owner>/<repo>/actions/oidc/customization/sub shows sub_claim_prefix), otherwise the plain name."
   type        = string
 }
 
 variable "gitops_repository" {
-  description = "Production GitOps repository (promotion and verification workflows)."
+  description = "Name of this account's GitOps repository, in the same form as github_owner."
   type        = string
   default     = "voice-ai-gitops-prod"
 }
@@ -46,7 +46,7 @@ variable "vpc_cidr" {
 variable "azs" {
   description = "Availability Zones."
   type        = list(string)
-  default     = ["eu-central-1a", "eu-central-1b", "eu-central-1c"]
+  default     = ["ap-southeast-2a", "ap-southeast-2b", "ap-southeast-2c"]
 }
 
 variable "public_subnets" {

@@ -20,12 +20,12 @@ variable "state_bucket_name" {
 }
 
 variable "github_owner" {
-  description = "GitHub organisation or user that owns the repositories."
+  description = "GitHub organisation/user owning the repositories, as it appears in the OIDC token subject: <name>@<id> when GitHub uses immutable subjects (gh api repos/<owner>/<repo>/actions/oidc/customization/sub shows sub_claim_prefix), otherwise the plain name."
   type        = string
 }
 
 variable "infrastructure_repository" {
-  description = "Name of the infrastructure repository (whose workflows run Terraform)."
+  description = "Name of the infrastructure repository (whose workflows run Terraform), in the same form as github_owner."
   type        = string
 }
 

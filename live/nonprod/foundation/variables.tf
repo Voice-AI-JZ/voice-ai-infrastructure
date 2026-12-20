@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region of the account's resources."
   type        = string
-  default     = "eu-central-1"
+  default     = "ap-southeast-2"
 }
 
 variable "aws_account_id" {
@@ -27,22 +27,22 @@ variable "extra_tags" {
 }
 
 variable "github_owner" {
-  description = "GitHub organisation/user owning the repositories."
+  description = "GitHub organisation/user owning the repositories, as it appears in the OIDC token subject: <name>@<id> when GitHub uses immutable subjects (gh api repos/<owner>/<repo>/actions/oidc/customization/sub shows sub_claim_prefix), otherwise the plain name."
   type        = string
 }
 
 variable "application_repository" {
-  description = "Name (without owner) of the application repository whose release workflow builds the images. It is part of the exact OIDC subject of the image-build role, so it has no default: a wrong name only shows up as AccessDenied in the release workflow."
+  description = "Name of the application repository (whose release workflow pushes images), in the same form as github_owner."
   type        = string
 
   validation {
-    condition     = can(regex("^[A-Za-z0-9._-]+$", var.application_repository))
-    error_message = "application_repository is the repository name only (no owner, no URL)."
+    condition     = can(regex("^[A-Za-z0-9._-]+(@[0-9]+)?$", var.application_repository))
+    error_message = "application_repository is the repository name only (no owner, no URL), optionally followed by @<repository id>."
   }
 }
 
 variable "gitops_repository" {
-  description = "Non-production GitOps repository (its verification workflows read the cluster)."
+  description = "Name of this account's GitOps repository, in the same form as github_owner."
   type        = string
   default     = "voice-ai-gitops-nonprod"
 }
@@ -56,7 +56,7 @@ variable "vpc_cidr" {
 variable "azs" {
   description = "Availability Zones."
   type        = list(string)
-  default     = ["eu-central-1a", "eu-central-1b", "eu-central-1c"]
+  default     = ["ap-southeast-2a", "ap-southeast-2b", "ap-southeast-2c"]
 }
 
 variable "public_subnets" {
