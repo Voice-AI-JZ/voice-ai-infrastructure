@@ -37,7 +37,8 @@ curl -fsSL -o "$archive" "https://github.com/actions/runner/releases/download/v$
 echo "${sha256}  ${archive}" | sha256sum --check
 sudo -u runner tar xzf "$archive"
 rm -f "$archive"
-./bin/installdependencies.sh
+# The runner's own bin/installdependencies.sh does not know Amazon Linux (the host's OS): install the same libraries here.
+dnf install -y openssl-libs krb5-libs zlib libicu libatomic
 
 sudo -u runner ./config.sh --unattended --url "https://github.com/${repo}" --token "$token" \
   --name "$(hostname)-$(basename "$repo")" --labels "$label" --no-default-labels --replace
