@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region of the account's resources."
   type        = string
-  default     = "eu-central-1"
+  default     = "ap-southeast-2"
 }
 
 variable "aws_account_id" {
@@ -56,7 +56,7 @@ variable "vpc_cidr" {
 variable "azs" {
   description = "Availability Zones."
   type        = list(string)
-  default     = ["eu-central-1a", "eu-central-1b", "eu-central-1c"]
+  default     = ["ap-southeast-2a", "ap-southeast-2b", "ap-southeast-2c"]
 }
 
 variable "public_subnets" {

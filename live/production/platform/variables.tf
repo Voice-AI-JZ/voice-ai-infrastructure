@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region of the account's resources."
   type        = string
-  default     = "eu-central-1"
+  default     = "ap-southeast-2"
 }
 
 variable "aws_account_id" {
