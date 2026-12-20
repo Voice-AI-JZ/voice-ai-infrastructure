@@ -72,6 +72,11 @@ data "aws_iam_policy_document" "admin_host" {
     )
   }
   statement {
+    sid       = "FindDatabaseMasterSecret"
+    actions   = ["rds:DescribeDBInstances"]
+    resources = [for env in local.environments : "arn:${data.aws_partition.current.partition}:rds:${var.aws_region}:${var.aws_account_id}:db:voiceai-${env}"]
+  }
+  statement {
     sid       = "DecryptViaSecretsManager"
     actions   = ["kms:Decrypt"]
     resources = ["*"]
