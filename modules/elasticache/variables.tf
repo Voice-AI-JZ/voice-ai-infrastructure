@@ -72,9 +72,8 @@ variable "log_retention_days" {
 }
 
 variable "alarm_topic_arn" {
-  description = "SNS topic for CloudWatch alarms; null = no alarms."
+  description = "SNS topic of the CloudWatch alarms. Required: whether alarms exist must be known before the topic is created."
   type        = string
-  default     = null
 }
 
 variable "connections_alarm_threshold" {
