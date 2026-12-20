@@ -73,6 +73,17 @@ jobs:
           python -m venv "$RUNNER_TEMP/scripts-venv"
           "$RUNNER_TEMP/scripts-venv/bin/pip" install --disable-pip-version-check --quiet boto3==1.43.123
           "$RUNNER_TEMP/scripts-venv/bin/python" -m unittest discover -s scripts/tests -v
+      - name: alloy validate (cluster metrics)
+        # The Alloy version that chart_versions.alloy (modules/eks-platform) deploys; change both together.
+        env:
+          ALLOY_VERSION: 1.23.0
+          ALLOY_SHA256: 4f29754be839b01d336fc5cc1432a78f8e8c1dc6b827cc92d9f5adfcea5a7863
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o alloy.zip "https://github.com/grafana/alloy/releases/download/v${ALLOY_VERSION}/alloy-linux-amd64.zip"
+          echo "${ALLOY_SHA256}  alloy.zip" | sha256sum --check
+          unzip -q alloy.zip alloy-linux-amd64
+          ./alloy-linux-amd64 validate "$GITHUB_WORKSPACE/modules/eks-platform/cluster-metrics.alloy"
       - name: helm lint platform-baseline
         run: helm lint charts/platform-baseline
 

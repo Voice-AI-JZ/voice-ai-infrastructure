@@ -71,20 +71,18 @@ prometheus.relabel "keep" {
 
 otelcol.receiver.prometheus "cluster" {
   output {
-    metrics = [otelcol.processor.resource.cluster.input]
+    metrics = [otelcol.processor.transform.cluster.input]
   }
 }
 
-otelcol.processor.resource "cluster" {
-  attribute {
-    key    = "k8s.cluster.name"
-    value  = sys.env("CLUSTER_NAME")
-    action = "upsert"
-  }
-  attribute {
-    key    = "service.namespace"
-    value  = "voiceai-platform"
-    action = "upsert"
+otelcol.processor.transform "cluster" {
+  error_mode = "ignore"
+  metric_statements {
+    context = "resource"
+    statements = [
+      string.format("set(attributes[\"k8s.cluster.name\"], \"%s\")", sys.env("CLUSTER_NAME")),
+      "set(attributes[\"service.namespace\"], \"voiceai-platform\")",
+    ]
   }
   output {
     metrics = [otelcol.processor.batch.default.input]
