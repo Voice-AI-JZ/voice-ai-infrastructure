@@ -50,7 +50,7 @@ bootstrap ─► foundation ─► platform ─► data-<env> ─► (GitOps boo
    `populate_secrets.py` command again (it writes only what changed).
 7. Production only: re-apply the non-prod `foundation` with `production_promotion_role_arns` (cross-account pull).
 
-Teardown (reverse order): `scripts/teardown-workloads.sh` on each admin host (ALBs, volumes, Argo CD project), then per
+Teardown (reverse order): `scripts/teardown-workloads.sh` on each admin host (Argo CD root, workloads, ALBs, volumes), then per
 layer `"allow_destroy": true` in `TF_VARS` → apply → `terraform-deploy` with operation `destroy`: data layers,
 platform, foundation. Bootstrap stays. Step by step: setup guide section 11.
 

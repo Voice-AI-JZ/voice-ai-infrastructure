@@ -10,9 +10,12 @@
 # StatefulSet keeps its PVCs on purpose). They must be deleted while those controllers still run. Otherwise the
 # platform/foundation destroy hangs on namespaces or on the VPC, and the ALBs and volumes keep costing money.
 #
+# First the root Application is deleted (without its Applications): it would recreate every Application deleted here.
 # Per environment: Argo CD deletes everything the Application deployed (cascade), the script waits until the Ingress
 # is gone (the controller deleted the ALB), deletes the remaining PVCs and waits for their volumes. When no
-# Application is left, it deletes the AppProject. Databases, Redis, buckets and secrets are NOT touched (data layers).
+# Application is left, it deletes the AppProjects. Databases, Redis, buckets and secrets are NOT touched (data layers).
+# After a partial teardown the other environments keep running and syncing; bootstrap/apply.sh of the GitOps repository
+# brings the root back, and with it every Application that is still in bootstrap/applications.
 #
 # Production ALBs have deletion protection: first set `deletionProtection: false` under `ingress:` in
 # environments/production/values.yaml of the production GitOps repository and let Argo CD sync it. The script refuses
@@ -58,6 +61,10 @@ echo "This deletes the environments [$*] of ${cluster}: workloads, their ALBs an
 read -r -p "Type the cluster name to continue: " answer
 [[ "$answer" == "$cluster" ]] || { echo "aborted"; exit 1; }
 
+# The root has no resources finalizer: deleting it leaves its Applications in place.
+echo "deleting the root Application ${cluster}-root"
+kubectl -n argocd delete application "${cluster}-root" --ignore-not-found --wait=true --timeout=5m
+
 for env in "$@"; do
   app="voiceai-${env}"
   if kubectl -n argocd get application "$app" > /dev/null 2>&1; then
@@ -78,10 +85,10 @@ for env in "$@"; do
   echo "${env}: done"
 done
 
-if [[ -z "$(kubectl -n argocd get applications -o name 2> /dev/null)" ]] &&
-  kubectl -n argocd get appproject "$cluster" > /dev/null 2>&1; then
-  echo "no Application left: deleting the AppProject ${cluster}"
-  kubectl -n argocd delete appproject "$cluster" --wait=true --timeout=5m
+remaining="$(kubectl -n argocd get applications -o name)"
+if [[ -z "$remaining" ]]; then
+  echo "no Application left: deleting the AppProjects ${cluster} and ${cluster}-root"
+  kubectl -n argocd delete appproject "$cluster" "${cluster}-root" --ignore-not-found --wait=true --timeout=5m
 fi
 
 echo "Workloads removed. Next: destroy the data layers, then platform, then foundation (voice-ai-application/docs/aws/setup-guide.md)."
