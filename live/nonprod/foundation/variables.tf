@@ -36,8 +36,8 @@ variable "application_repository" {
   type        = string
 
   validation {
-    condition     = can(regex("^[A-Za-z0-9._-]+$", var.application_repository))
-    error_message = "application_repository is the repository name only (no owner, no URL)."
+    condition     = can(regex("^[A-Za-z0-9._-]+(@[0-9]+)?$", var.application_repository))
+    error_message = "application_repository is the repository name only (no owner, no URL), optionally followed by @<repository id>."
   }
 }
 
